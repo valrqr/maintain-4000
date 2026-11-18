@@ -42,6 +42,36 @@ Données : **385 arrivées** à Nice collectées du 14 au 17 novembre 2026 (prè
 
 <p align="center"><img src="docs/img/fig5_trafic.png" width="720" alt="Part des arrivées avec palier selon le nombre d'arrivées dans la même heure"></p>
 
+## Chapitre 2 : Nice face à l'Europe
+
+EUROCONTROL publie gratuitement, pour plus de 250 aéroports européens, ses propres indicateurs de paliers en descente, calculés sur les trajectoires radar avec **le même seuil que MAINTAIN : 300 ft/min**. Ces données officielles permettent de situer Nice et de valider la méthode ADS-B.
+
+| Constat (2025, 84 aéroports d'au moins 30 000 arrivées) | Nice |
+|---|---|
+| Temps en palier sous 7 000 ft, par arrivée | **124 s, 3ᵉ sur 84**, derrière Istanbul et Paris-CDG |
+| Temps en palier total en descente, par arrivée | 209 s, 13ᵉ sur 84 |
+| Arrivées en descente continue | 14 % (26 % à Amsterdam, 32 % à Barcelone) |
+| Temps additionnel en approche (ASMA) | 3,9 min par arrivée, 8ᵉ sur 71 |
+| Roulage additionnel au départ | 3,0 min par départ, 51ᵉ sur 70 |
+| CO₂ attribué aux paliers en descente | ≈ 8 000 t sur l'année |
+
+<p align="center"><img src="docs/img/fig6_europe_classement.png" width="720" alt="Classement européen du temps en palier sous 7 000 ft par arrivée"></p>
+
+**L'effet du trafic, confirmé sur 8 ans.** Mois par mois, le temps en palier par arrivée à Nice suit le nombre d'arrivées (corrélation de 0,93 hors Covid) : 169 s en novembre 2025, 262 s en juillet 2025, avec 2,1 fois plus d'arrivées. C'est à l'échelle de la saison ce que MAINTAIN observe à l'échelle de l'heure.
+
+<p align="center"><img src="docs/img/fig7_trafic_mensuel.png" width="720" alt="Temps en palier par arrivée selon le nombre d'arrivées mensuelles à Nice"></p>
+
+**MAINTAIN face à l'indicateur officiel.**
+
+| Par arrivée | MAINTAIN (ADS-B, 3 jours de nov. 2026, 80 km) | EUROCONTROL (radar, mois entiers, 200 NM) |
+|---|---|---|
+| Temps en palier total | 146 s | 169 s (nov. 2025) |
+| Dont sous 7 000 ft | 135 s | 90 à 127 s (octobre et novembre, 2024 à 2026) |
+
+Avec des données publiques et gratuites, MAINTAIN retrouve l'ordre de grandeur de l'indicateur européen, à environ 25 % près sous 7 000 ft. L'écart s'explique par la période (3 jours contre des mois entiers), la résolution (un point toutes les 25 s) et des règles de découpage voisines mais pas identiques. Le total est plus bas car MAINTAIN n'observe que 80 km autour de Nice : l'essentiel des paliers se joue pourtant déjà dans cette zone.
+
+*Source : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency », « ASMA Additional Time » et « Taxi-Out Additional Time » (version du 16/11/2026), téléchargés depuis le [portail de données](https://aiu-portal.netlify.app/data).*
+
 ---
 
 ## Architecture
@@ -60,7 +90,7 @@ API OpenSky ──► collecte (25 s) ──► découpage en vols ──► pal
 | Paliers | pandas (`src/eco_nice/features.py`) | un palier = début, fin, altitude, durée |
 | Carburant | OpenAP (`src/eco_nice/fuel.py`) | kg de carburant et de CO₂ estimés par palier |
 | Modélisation | dbt + BigQuery | `fct_arrivals_efficiency` : une ligne par arrivée |
-| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
+| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
 
 ## Méthode
 
@@ -95,6 +125,7 @@ python scripts/02_build_tables.py
 python scripts/03_load_bigquery.py --project MON_PROJET_GCP
 python scripts/04_figures.py                       # régénère les graphiques du README
 python scripts/05_dispersion.py                    # dispersion des arrivées à 10/20/40/60 km
+python scripts/06_europe.py                        # chapitre 2 : fichiers EUROCONTROL à placer dans data/eurocontrol/
 
 cd dbt && cat profiles.example.yml >> ~/.dbt/profiles.yml   # ajoute le profil sans écraser les autres, puis renseigner le projet GCP
 dbt build
@@ -104,7 +135,7 @@ dbt build
 
 ```
 ├── src/eco_nice/        config · split (vols) · features (paliers, piste) · fuel (OpenAP)
-├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion
+├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne
 ├── dbt/models/          staging (vues + tests) · marts (une ligne par arrivée)
 ├── tests/               trajectoires synthétiques avec réponses connues
 ├── docs/img/            logo et visuels du README
@@ -115,7 +146,7 @@ dbt build
 ## Suite du projet
 
 - **Données à la seconde** : un récepteur ADS-B personnel (Raspberry Pi) près de Nice, et l'accès à la base historique OpenSky, pour mesurer aussi les paliers courts.
-- **Saison IATA été** : refaire la collecte en juillet-août, quand le trafic est bien plus dense, pour voir si la mise en file des arrivées par le contrôle aérien génère plus de paliers, et où.
+- **Saison IATA été** : les données EUROCONTROL montrent déjà que le temps en palier augmente l'été ; refaire la collecte ADS-B en juillet-août dirait **où** ces paliers supplémentaires se produisent.
 - **Roulage au sol** : temps de roulage et potentiel du roulage sur un moteur. Les positions au sol sont captées pour 95 à 100 % des vols, mais les roulages au départ semblent tronqués (médiane de 3,3 min), probablement faute de couverture près des terminaux.
 - **Paliers de procédure ou non** : distinguer les paliers imposés par la procédure d'approche des autres, en croisant avec les cartes d'approche du SIA.
 - **Modélisation** : prédire le temps passé en palier (heure, type d'avion, trafic) avec un modèle expliqué (XGBoost + SHAP).

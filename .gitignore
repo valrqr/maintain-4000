@@ -17,3 +17,6 @@ credentials.json
 .DS_Store
 data/opensky_live/
 check_arrival.png
+
+# EUROCONTROL open data (free download, see README chapter 2)
+data/eurocontrol/
