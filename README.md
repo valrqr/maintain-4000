@@ -70,7 +70,7 @@ EUROCONTROL publie gratuitement, pour plus de 250 aéroports européens, ses pro
 
 Avec des données publiques et gratuites, MAINTAIN retrouve l'ordre de grandeur de l'indicateur européen, à environ 25 % près sous 7 000 ft. L'écart s'explique par la période (3 jours contre des mois entiers), la résolution (un point toutes les 25 s) et des règles de découpage voisines mais pas identiques. Le total est plus bas car MAINTAIN n'observe que 80 km autour de Nice : l'essentiel des paliers se joue pourtant déjà dans cette zone.
 
-*Source : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency », « ASMA Additional Time » et « Taxi-Out Additional Time » (version du 16/11/2026), téléchargés depuis le [portail de données](https://aiu-portal.netlify.app/data).*
+*Source : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency », « ASMA Additional Time » et « Taxi-Out Additional Time », téléchargés le 18/11/2026 depuis le [portail de données](https://aiu-portal.netlify.app/data).*
 
 ---
 
