@@ -68,7 +68,7 @@ EUROCONTROL publie gratuitement, pour plus de 250 aéroports européens, ses pro
 | Temps en palier total | 146 s | 169 s (nov. 2025) |
 | Dont sous 7 000 ft | 135 s | 90 à 127 s (octobre et novembre, 2024 à 2026) |
 
-Avec des données publiques et gratuites, MAINTAIN retrouve l'ordre de grandeur de l'indicateur européen, à environ 25 % près sous 7 000 ft. L'écart s'explique par la période (3 jours contre des mois entiers), la résolution (un point toutes les 25 s) et des règles de découpage voisines mais pas identiques. Le total est plus bas car MAINTAIN n'observe que 80 km autour de Nice : l'essentiel des paliers se joue pourtant déjà dans cette zone.
+Avec des données publiques et gratuites, MAINTAIN mesure 135 s de palier sous 7 000 ft par arrivée, juste au-dessus de la fourchette d'EUROCONTROL (90 à 127 s selon les mois d'automne) : même ordre de grandeur, avec une légère surestimation probable. Elle viendrait surtout de la résolution (un point toutes les 25 s, qui compte chaque palier par tranches), mais aussi de la période (3 jours contre des mois entiers) et de règles de découpage voisines, pas identiques. Le total est plus bas car MAINTAIN n'observe que 80 km autour de Nice : l'essentiel des paliers se joue pourtant déjà dans cette zone.
 
 *Source : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency », « ASMA Additional Time » et « Taxi-Out Additional Time », téléchargés le 18/11/2026 depuis le [portail de données](https://aiu-portal.netlify.app/data).*
 
