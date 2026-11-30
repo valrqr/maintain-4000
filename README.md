@@ -72,6 +72,52 @@ Avec des données publiques et gratuites, MAINTAIN mesure 135 s de palier sous 7
 
 *Source : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency », « ASMA Additional Time » et « Taxi-Out Additional Time », téléchargés le 18/11/2026 depuis le [portail de données](https://aiu-portal.netlify.app/data).*
 
+## Chapitre 2.1 : qui fait mieux que Nice, et comment ?
+
+Les chapitres précédents montrent **où** et **quand** les avions font des paliers à Nice. Celui-ci cherche, chez les autres, **ce qui permet d'en faire moins**.
+
+### En France : Nice est le seul aéroport de province à reculer
+
+Avec le même prestataire de navigation (DSNA), les mêmes règles et des procédures de descente continue publiées partout, Nice est passée de 30,9 % à 27,8 % d'arrivées en descente continue depuis le FL75 entre 2019 et 2025, tandis que Lyon, Toulouse, Nantes ou Bordeaux gagnaient 7 à 12 points.
+
+<p align="center"><img src="docs/img/fig8_dgac_cdo.png" width="720" alt="Descente continue depuis le FL75 dans les aéroports français, 2019 et 2025"></p>
+
+Les procédures existent donc à Nice : l'enjeu est leur taux d'utilisation. Le relief, la mer et la concentration du trafic jouent sans doute, mais d'autres aéroports contraints progressent.
+
+### Ce qui marche : des routes fixes jusqu'à l'ILS (Orly)
+
+À Orly, la DSNA a lancé le projet « PBN to ILS » : des routes satellitaires fixes qui conduisent jusqu'à l'atterrissage aux instruments, pour que le pilote connaisse à l'avance la distance restante et puisse planifier sa descente. L'objectif annoncé est de porter le taux de descente continue de 51 % à 100 % en configuration face à l'ouest, à partir du printemps 2025. Dans les données d'EUROCONTROL, le palier sous 7 000 ft par arrivée y passe de 109 s (2019) à 76 s (2025), à trafic comparable, et la part DGAC de descentes continues de 30,1 % à 40,4 %. Prudence : la baisse a commencé avant ce projet (76 s dès 2024), les données ne permettent donc pas de l'attribuer à une mesure précise.
+
+C'est exactement la zone du palier de 4 000 ft que MAINTAIN mesure à Nice.
+
+### Le même outil, des résultats opposés (Point Merge)
+
+<p align="center"><img src="docs/img/fig9_point_merge.png" width="720" alt="Part des descentes continues à Oslo, Dublin, Lisbonne et Nice"></p>
+
+Le Point Merge a été conçu par EUROCONTROL pour faciliter des arrivées plus vertes, descente continue comprise. Oslo l'utilise depuis 2011 avec 57 % de descentes continues. À Lisbonne, sa mise en service en mai 2024 s'est accompagnée d'une rupture nette, alors que Porto et Faro, dans le même pays, ne bougeaient pas :
+
+| Juin à octobre, par arrivée | Lisbonne 2023 | Lisbonne 2025 | Porto 2023 → 2025 | Faro 2023 → 2025 |
+|---|---|---|---|---|
+| Temps en palier en descente | 64 s | **146 s** | 86 → 90 s | 38 → 41 s |
+| Dont sous 7 000 ft | 41 s | 65 s | 26 → 26 s | 21 → 19 s |
+| Arrivées en descente continue | 51 % | **28 %** | 45 → 46 % | 61 → 62 % |
+
+Ces données montrent une rupture, pas sa cause : la conception des arcs, les contraintes de l'espace aérien portugais ou d'autres changements de 2024 peuvent jouer. Une hypothèse simple (« les arcs créent des paliers quand la file d'attente est longue ») a été testée sur 75 aéroports et **n'est pas confirmée** : le temps additionnel en approche n'explique pas la part de descentes continues (corrélation de rang de −0,14).
+
+### Une amélioration à vérifier : Luton
+
+Après la refonte de ses routes d'arrivée en 2022, Luton a vu son palier sous 7 000 ft passer de 131 s à 71 s par arrivée entre 2019 et 2025, mais son palier total est resté stable (290 → 299 s). Une partie des paliers est donc montée plus haut. Un indicateur ne suffit pas : il faut regarder toute la descente.
+
+### Ce que ça suggère pour Nice
+
+1. **Les procédures existent, leur usage recule** : le premier levier n'est pas technique mais opérationnel, et se discute avec le contrôle et les compagnies.
+2. **Des routes fixes jusqu'à l'ILS**, comme à Orly, visent précisément le palier de 4 000 ft.
+3. **Un Point Merge n'est pas une garantie** : sa conception compte autant que l'outil.
+
+*Note : la DGAC compte les descentes continues depuis le FL75, EUROCONTROL sur toute la descente dans un rayon de 200 NM ; les deux taux ne se comparent pas entre eux.*
+
+*Sources : [DGAC, descentes continues sur les grands aéroports français](https://www.ecologie.gouv.fr/politiques-publiques/mise-oeuvre-procedures-descente-continue-grands-aeroports-france) (lu le 30/11/2026) ; DSNA, [concertation sur les descentes continues à Orly](https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/rapport_bilan_concertation_pbn_to_ils_orly.pdf) et [avis de la commission d'enquête](https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/avis_enquete_descente_douce_orly.pdf) ; [Linköping University, Point Merge à Oslo (ATM2023)](https://itn-web.it.liu.se/~tatpo46/pps/ATM2023.pdf) ; [NAV Portugal, Point Merge à Lisbonne](https://www.eurocontrol.int/sites/default/files/2026-06/03-point-merge-lisbon.pdf) ; [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/).*
+
 ---
 
 ## Architecture
@@ -90,7 +136,7 @@ API OpenSky ──► collecte (25 s) ──► découpage en vols ──► pal
 | Paliers | pandas (`src/eco_nice/features.py`) | un palier = début, fin, altitude, durée |
 | Carburant | OpenAP (`src/eco_nice/fuel.py`) | kg de carburant et de CO₂ estimés par palier |
 | Modélisation | dbt + BigQuery | `fct_arrivals_efficiency` : une ligne par arrivée |
-| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
+| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`, `07_benchmark.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
 
 ## Méthode
 
@@ -126,6 +172,7 @@ python scripts/03_load_bigquery.py --project MON_PROJET_GCP
 python scripts/04_figures.py                       # régénère les graphiques du README
 python scripts/05_dispersion.py                    # dispersion des arrivées à 10/20/40/60 km
 python scripts/06_europe.py                        # chapitre 2 : fichiers EUROCONTROL à placer dans data/eurocontrol/
+python scripts/07_benchmark.py                     # chapitre 2.1 : qui fait mieux que Nice, et comment
 
 cd dbt && cat profiles.example.yml >> ~/.dbt/profiles.yml   # ajoute le profil sans écraser les autres, puis renseigner le projet GCP
 dbt build
@@ -135,7 +182,7 @@ dbt build
 
 ```
 ├── src/eco_nice/        config · split (vols) · features (paliers, piste) · fuel (OpenAP)
-├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne
+├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne · 07 comparaisons
 ├── dbt/models/          staging (vues + tests) · marts (une ligne par arrivée)
 ├── tests/               trajectoires synthétiques avec réponses connues
 ├── docs/img/            logo et visuels du README
