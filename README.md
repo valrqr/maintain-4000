@@ -88,7 +88,7 @@ Les procédures existent donc à Nice : l'enjeu est leur taux d'utilisation. Le 
 
 À Orly, la DSNA a lancé le projet « PBN to ILS » : des routes satellitaires fixes qui conduisent jusqu'à l'atterrissage aux instruments, pour que le pilote connaisse à l'avance la distance restante et puisse planifier sa descente. L'objectif annoncé est de porter le taux de descente continue de 51 % à 100 % en configuration face à l'ouest, à partir du printemps 2025. Dans les données d'EUROCONTROL, le palier sous 7 000 ft par arrivée y passe de 109 s (2019) à 76 s (2025), à trafic comparable, et la part DGAC de descentes continues de 30,1 % à 40,4 %. Prudence : la baisse a commencé avant ce projet (76 s dès 2024), les données ne permettent donc pas de l'attribuer à une mesure précise.
 
-C'est exactement la zone du palier de 4 000 ft que MAINTAIN mesure à Nice.
+C'est exactement la zone du palier de 4 000 ft que MAINTAIN mesure à Nice. Mais la recette n'est pas directement transposable : à Nice, l'ILS ne dessert que la piste 04, alors que les atterrissages en piste 22, dont l'usage est dicté par le vent, sont nettement plus fréquents qu'il y a une dizaine d'années, et son axe survole le Cap d'Antibes, où les riverains se plaignent régulièrement du bruit *(retour d'expérience de l'auteur, ancien coordinateur des opérations à l'aéroport)*.
 
 ### Le même outil, des résultats opposés (Point Merge)
 
@@ -102,7 +102,7 @@ Le Point Merge a été conçu par EUROCONTROL pour faciliter des arrivées plus 
 | Dont sous 7 000 ft | 41 s | 65 s | 26 → 26 s | 21 → 19 s |
 | Arrivées en descente continue | 51 % | **28 %** | 45 → 46 % | 61 → 62 % |
 
-Ces données montrent une rupture, pas sa cause : la conception des arcs, les contraintes de l'espace aérien portugais ou d'autres changements de 2024 peuvent jouer. Une hypothèse simple (« les arcs créent des paliers quand la file d'attente est longue ») a été testée sur 75 aéroports et **n'est pas confirmée** : le temps additionnel en approche n'explique pas la part de descentes continues (corrélation de rang de −0,14).
+Ces données montrent une rupture, pas sa cause : la conception des branches de séquencement (les *sequencing legs*, sur lesquelles les avions attendent avant le point de convergence), les contraintes de l'espace aérien portugais ou d'autres changements de 2024 peuvent jouer. Une hypothèse simple (« les branches de séquencement créent des paliers quand la file d'attente est longue ») a été testée sur 75 aéroports et **n'est pas confirmée** : le temps additionnel en approche n'explique pas la part de descentes continues (corrélation de rang de −0,14).
 
 ### Une amélioration à vérifier : Luton
 
@@ -111,7 +111,7 @@ Après la refonte de ses routes d'arrivée en 2022, Luton a vu son palier sous 7
 ### Ce que ça suggère pour Nice
 
 1. **Les procédures existent, leur usage recule** : le premier levier n'est pas technique mais opérationnel, et se discute avec le contrôle et les compagnies.
-2. **Des routes fixes jusqu'à l'ILS**, comme à Orly, visent précisément le palier de 4 000 ft.
+2. **Des routes fixes jusqu'à la finale**, comme à Orly, visent précisément le palier de 4 000 ft. À Nice, elles devraient s'appuyer sur des approches satellitaires plutôt que sur l'ILS : des segments courbes (RNP avec virages RF) pourraient contourner le Cap d'Antibes en configuration 04 et guider la finale en configuration 22, aujourd'hui terminée à vue. C'est une piste à étudier, pas une solution validée.
 3. **Un Point Merge n'est pas une garantie** : sa conception compte autant que l'outil.
 
 *Note : la DGAC compte les descentes continues depuis le FL75, EUROCONTROL sur toute la descente dans un rayon de 200 NM ; les deux taux ne se comparent pas entre eux.*
