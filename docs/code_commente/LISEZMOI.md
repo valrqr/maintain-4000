@@ -23,6 +23,7 @@ Suis le trajet de la donnée, de l'antenne au dashboard :
 | 8 bis | `scripts/04_figures.py` | Les graphiques et les cartes du README |
 | 8 ter | `scripts/05_dispersion.py` | Dispersion des arrivées selon la distance à Nice |
 | 8 quater | `scripts/06_europe.py` | Chapitre 2 : Nice comparée aux aéroports européens (données EUROCONTROL) |
+| 8 quinquies | `scripts/07_point_merge.py` | Chapitre 2.1 : Lisbonne avant et après le Point Merge |
 | 9 | `dbt/models/staging/*.sql` | Nettoyage des tables brutes (vues) |
 | 10 | `dbt/models/marts/fct_arrivals_efficiency.sql` | Table finale pour l'analyse et Power BI |
 

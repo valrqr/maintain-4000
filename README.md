@@ -72,6 +72,31 @@ Avec des données publiques et gratuites, MAINTAIN mesure 135 s de palier sous 7
 
 *Source : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency », « ASMA Additional Time » et « Taxi-Out Additional Time », téléchargés le 18/11/2026 depuis le [portail de données](https://aiu-portal.netlify.app/data).*
 
+## Chapitre 2.1 : ce que le Point Merge fait à la descente continue
+
+Pour réduire les paliers à Nice, la solution qui vient en premier est le **Point Merge** : les arrivées attendent sur des arcs, puis rejoignent un point commun quand leur tour vient. Lisbonne l'a mis en service le **16 mai 2024**. Les données d'EUROCONTROL permettent de regarder ce qui s'est passé, en comparant Lisbonne à Porto et Faro, même pays et même prestataire de navigation, sans changement comparable.
+
+| Juin à octobre, par arrivée | Lisbonne 2023 | Lisbonne 2025 | Porto 2023 → 2025 | Faro 2023 → 2025 |
+|---|---|---|---|---|
+| Arrivées | 50 873 | 51 338 | 24 910 → 26 851 | 19 160 → 20 281 |
+| Temps en palier en descente | 64 s | **146 s** | 86 → 90 s | 38 → 41 s |
+| Dont sous 7 000 ft | 41 s | 65 s | 26 → 26 s | 21 → 19 s |
+| Arrivées en descente continue | 51 % | **28 %** | 45 → 46 % | 61 → 62 % |
+| CO₂ attribué aux paliers | 49 kg | 134 kg | 45 → 53 kg | 21 → 24 kg |
+| Temps additionnel en approche (ASMA, année) | 3,5 min | 5,5 min | — | — |
+
+<p align="center"><img src="docs/img/fig8_lisbonne_palier.png" width="720" alt="Temps en palier par arrivée à Lisbonne, Porto et Faro, avant et après le Point Merge"></p>
+
+À trafic presque égal, le temps en palier a été multiplié par 2,3 dès le mois de la mise en service, alors que Porto et Faro n'ont pas bougé. L'altitude à partir de laquelle la descente devient continue est passée d'environ 31 000 ft à environ 8 000 ft :
+
+<p align="center"><img src="docs/img/fig9_lisbonne_altitude.png" width="720" alt="Altitude médiane de début de descente continue à Lisbonne"></p>
+
+**Ce que ça suggère.** Dans un Point Merge, les avions attendent sur des arcs parcourus en palier, vers 8 000 ft d'après ces données, et l'indicateur d'EUROCONTROL les compte comme tels. Le Point Merge apporte surtout de la prévisibilité et allège la charge des contrôleurs dans un espace aérien très contraint : c'était l'objectif affiché à Lisbonne. Mais il ne suffit pas à rendre les descentes continues, et à Lisbonne le temps additionnel en approche a lui aussi augmenté. D'autres changements ont pu intervenir en 2024 (structure des routes, contraintes militaires, saturation de l'aéroport) : ces données montrent une rupture nette, pas sa cause exacte.
+
+**Pour Nice,** la leçon est qu'un Point Merge copié tel quel déplacerait probablement les paliers plus haut au lieu de les supprimer. Faire attendre les avions plus tôt, en croisière, reste le levier le plus prometteur.
+
+*Sources : [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/), fichiers « Vertical Flight Efficiency » et « ASMA Additional Time », téléchargés le 18/11/2026 ; date de mise en service : [NAV Portugal, présentation au Point Merge Stakeholder Event d'EUROCONTROL](https://www.eurocontrol.int/sites/default/files/2026-06/03-point-merge-lisbon.pdf).*
+
 ---
 
 ## Architecture
@@ -90,7 +115,7 @@ API OpenSky ──► collecte (25 s) ──► découpage en vols ──► pal
 | Paliers | pandas (`src/eco_nice/features.py`) | un palier = début, fin, altitude, durée |
 | Carburant | OpenAP (`src/eco_nice/fuel.py`) | kg de carburant et de CO₂ estimés par palier |
 | Modélisation | dbt + BigQuery | `fct_arrivals_efficiency` : une ligne par arrivée |
-| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
+| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`, `07_point_merge.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
 
 ## Méthode
 
@@ -126,6 +151,7 @@ python scripts/03_load_bigquery.py --project MON_PROJET_GCP
 python scripts/04_figures.py                       # régénère les graphiques du README
 python scripts/05_dispersion.py                    # dispersion des arrivées à 10/20/40/60 km
 python scripts/06_europe.py                        # chapitre 2 : fichiers EUROCONTROL à placer dans data/eurocontrol/
+python scripts/07_point_merge.py                   # chapitre 2.1 : Lisbonne avant et après le Point Merge
 
 cd dbt && cat profiles.example.yml >> ~/.dbt/profiles.yml   # ajoute le profil sans écraser les autres, puis renseigner le projet GCP
 dbt build
@@ -135,7 +161,7 @@ dbt build
 
 ```
 ├── src/eco_nice/        config · split (vols) · features (paliers, piste) · fuel (OpenAP)
-├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne
+├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne · 07 Point Merge
 ├── dbt/models/          staging (vues + tests) · marts (une ligne par arrivée)
 ├── tests/               trajectoires synthétiques avec réponses connues
 ├── docs/img/            logo et visuels du README
