@@ -78,7 +78,7 @@ Les chapitres précédents montrent **où** et **quand** les avions font des pal
 
 ### En France : Nice est le seul aéroport de province à reculer
 
-Avec le même prestataire de navigation (DSNA), les mêmes règles et des procédures de descente continue publiées partout, Nice est passée de 30,9 % à 27,8 % d'arrivées en descente continue depuis le FL75 entre 2019 et 2025, tandis que Lyon, Toulouse, Nantes ou Bordeaux gagnaient 7 à 12 points.
+Avec le même prestataire de navigation (DSNA), les mêmes règles et des procédures de descente continue publiées partout, Nice est passée de 30,9 % à 27,8 % d'arrivées en descente continue depuis le FL75 entre 2019 et 2025, tandis que Lyon, Toulouse, Nantes ou Bordeaux gagnaient 10 à 12 points.
 
 <p align="center"><img src="docs/img/fig8_dgac_cdo.png" width="720" alt="Descente continue depuis le FL75 dans les aéroports français, 2019 et 2025"></p>
 

@@ -109,8 +109,8 @@ def fig9_point_merge(vfe: pd.DataFrame) -> None:
     ax.set_ylabel("Arrivées en descente continue (%)")
     ax.grid(axis="x", visible=False)
     figs.titles(ax, "Le même outil, des résultats opposés",
-                f"Part des arrivées en descente continue, par an ({last} : janvier à octobre). "
-                f"Source : EUROCONTROL")
+                f"Part des arrivées, définition EUROCONTROL (plus stricte que la DGAC). "
+                f"{last} : janvier à octobre")
     figs.save(fig, "fig9_point_merge.png")
 
 
