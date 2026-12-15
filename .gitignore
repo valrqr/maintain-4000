@@ -20,3 +20,7 @@ check_arrival.png
 
 # EUROCONTROL open data (free download, see README chapter 2)
 data/eurocontrol/
+
+# ADSB.lol extracts (chapter 2.2, rebuilt by scripts/08_go_arounds.py) and Zenodo files
+data/adsblol/
+data/zenodo/

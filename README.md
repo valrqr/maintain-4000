@@ -118,6 +118,69 @@ Après la refonte de ses routes d'arrivée en 2022, Luton a vu son palier sous 7
 
 *Sources : [DGAC, descentes continues sur les grands aéroports français](https://www.ecologie.gouv.fr/politiques-publiques/mise-oeuvre-procedures-descente-continue-grands-aeroports-france) (lu le 30/11/2026) ; DSNA, [concertation sur les descentes continues à Orly](https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/rapport_bilan_concertation_pbn_to_ils_orly.pdf) et [avis de la commission d'enquête](https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/avis_enquete_descente_douce_orly.pdf) ; [Linköping University, Point Merge à Oslo (ATM2023)](https://itn-web.it.liu.se/~tatpo46/pps/ATM2023.pdf) ; [NAV Portugal, Point Merge à Lisbonne](https://www.eurocontrol.int/sites/default/files/2026-06/03-point-merge-lisbon.pdf) ; [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/).*
 
+## Chapitre 2.2 : « Go around, maintain 3000 ft »
+
+Quand une approche est interrompue à Nice, l'instruction du contrôleur se termine par : *« maintain 3000 ft »*. Les chapitres précédents mesuraient les paliers subis pendant la descente ; celui-ci regarde ceux qu'impose la sécurité.
+
+> **L'objectif n'est jamais d'avoir moins de remises de gaz, mais d'avoir moins de raisons d'en faire.** Une remise de gaz est une barrière de sécurité : selon la Flight Safety Foundation, l'absence de décision de remise de gaz est la première cause des sorties de piste.
+
+### Trouver une source qui voit Nice
+
+Le jeu de données ouvert de référence sur les remises de gaz (OpenSky, 2019, publié sur Zenodo) ne compte que **57 atterrissages à Nice sur toute l'année**, aucun en piste 22 : la finale, au-dessus de la mer, était alors mal couverte par ses récepteurs. Ce chapitre utilise donc l'historique d'**ADSB.lol** (réseau communautaire, licence ODbL), qui agrège aussi des récepteurs italiens et côtiers.
+
+- **Échantillon** : 30 jours de 2025, un tous les 12 jours, soit **6 151 arrivées**.
+- **Couverture** : 97 % des arrivées IFR comptées par EUROCONTROL les mêmes jours (75 % au plus bas, le 11 février).
+- **Détection** : après un premier passage bas en finale, l'avion remonte de plus de 800 ft avant de toucher la piste. Sur 27 cas détectés, 4 ont été écartés après examen de chaque trace (2 hélicoptères, 1 bombardier d'eau, 1 vol de calibration de l'ILS). Les **23 remises de gaz** retenues montrent toutes le même profil : montée, palier à 3 000 ft, tour de piste, nouvelle approche.
+
+<p align="center"><img src="docs/img/fig10_remise_de_gaz.png" width="720" alt="Profil d'altitude d'une remise de gaz à Nice, avec le palier à 3000 ft"></p>
+
+### Un taux dans la moyenne, une piste à part
+
+<p align="center"><img src="docs/img/fig11_taux_par_piste.png" width="720" alt="Taux de remises de gaz par piste à Nice"></p>
+
+| Pour 1 000 arrivées | Taux | Intervalle à 95 % | Remises de gaz / arrivées |
+|---|---|---|---|
+| Nice, toutes pistes | **3,7** | 2,4 à 5,6 | 23 / 6 151 |
+| Piste 04 | 2,6 | 1,4 à 4,4 | 13 / 5 072 |
+| Piste 22 | **10,4** | 5,0 à 19,1 | 10 / 964 |
+
+Le taux global se situe dans la fourchette observée sur 20 grands aéroports européens (1,5 à 6 pour 1 000). Mais les remises de gaz sont **quatre fois plus fréquentes en piste 22**, et l'écart dépasse la marge d'incertitude. Prudence : quatre des dix remises de gaz en 22 ont eu lieu le même jour (15 septembre) ; sans ce jour, le taux en 22 reste de 7,0 pour 1 000.
+
+Les données ne disent pas pourquoi. Deux différences connues entre les pistes sont des pistes de lecture, pas des causes démontrées : l'approche de précision (ILS) ne dessert que la piste 04, et la finale en piste 22 se termine à vue, après un virage le long de la côte ; l'usage de la 22 est par ailleurs dicté par le vent *(retour d'expérience de l'auteur)*.
+
+### Ce que coûte une remise de gaz
+
+| Par remise de gaz (médiane) | |
+|---|---|
+| Temps de vol en plus | 13,6 min |
+| Distance en plus | 42 NM |
+| Carburant (OpenAP, hypothèse A320) | environ 540 kg |
+| CO₂ | environ 1,7 t |
+
+Rapporté aux 75 676 arrivées IFR de 2025, cela représente environ **280 remises de gaz par an** (180 à 425), soit environ **150 t de carburant** (100 à 230 t) et **480 t de CO₂**.
+
+### Réduire les raisons d'en faire
+
+Une remise de gaz a des causes connues : approche non stabilisée, piste encore occupée, vent ou cisaillement, obstacle sur la piste, instruction du contrôle. Chacune appelle un levier en amont de la décision :
+
+| Cause | Levier en amont |
+|---|---|
+| Piste encore occupée | Temps d'occupation de piste, sorties rapides, espacement adapté |
+| Vent, cisaillement | Information météo en temps réel, choix de la piste |
+| Approche trop haute ou trop rapide | Gestion de l'énergie, procédures prévisibles |
+| Obstacle sur la piste (véhicule, animal) | Prévention des incursions, péril animalier |
+
+Ce tableau est une grille de lecture : les données ADS-B ne donnent pas la cause de chaque remise de gaz, et aucune part n'est attribuée à chaque cause.
+
+### Limites
+
+- **Un échantillon** : 30 jours sur 365. Les taux sont donnés avec leur intervalle de confiance, et le détail par mois n'aurait pas de sens.
+- **Une détection automatique** : les cas retenus ont tous été vérifiés à l'œil, mais une remise de gaz très basse ou un suivi interrompu peuvent échapper au seuil. Le taux est donc plutôt un minimum.
+- **Une couverture variable** selon les jours (de 75 à 100 %).
+- **Le carburant** est estimé pour un A320 (le type de chaque avion n'est pas extrait), le vent est ignoré, et les altitudes sont des altitudes-pression (le palier apparaît vers 2 900 ft selon la pression du jour).
+
+*Sources : [ADSB.lol, données historiques](https://www.adsb.lol/docs/open-data/historical/) (ODbL) ; [Figuet et al., « Analysing the Impact of Go-Around Occurrences at Large European Airports », OpenSky Symposium 2023](https://doi.org/10.59490/joas.2023.7219) ; [jeu de données de remises de gaz 2019 (Zenodo)](https://zenodo.org/records/7148117) ; [Flight Safety Foundation, Go-Around Decision-Making and Execution Project](https://flightsafety.org/?p=2347) ; [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/) pour le trafic.*
+
 ---
 
 ## Architecture
@@ -136,7 +199,7 @@ API OpenSky ──► collecte (25 s) ──► découpage en vols ──► pal
 | Paliers | pandas (`src/eco_nice/features.py`) | un palier = début, fin, altitude, durée |
 | Carburant | OpenAP (`src/eco_nice/fuel.py`) | kg de carburant et de CO₂ estimés par palier |
 | Modélisation | dbt + BigQuery | `fct_arrivals_efficiency` : une ligne par arrivée |
-| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`, `07_benchmark.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
+| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`, `07_benchmark.py`, `08_go_arounds.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
 
 ## Méthode
 
@@ -173,6 +236,7 @@ python scripts/04_figures.py                       # régénère les graphiques 
 python scripts/05_dispersion.py                    # dispersion des arrivées à 10/20/40/60 km
 python scripts/06_europe.py                        # chapitre 2 : fichiers EUROCONTROL à placer dans data/eurocontrol/
 python scripts/07_benchmark.py                     # chapitre 2.1 : qui fait mieux que Nice, et comment
+python scripts/08_go_arounds.py                    # chapitre 2.2 : remises de gaz (télécharge ~3,5 Go par jour, en flux)
 
 cd dbt && cat profiles.example.yml >> ~/.dbt/profiles.yml   # ajoute le profil sans écraser les autres, puis renseigner le projet GCP
 dbt build
@@ -182,7 +246,7 @@ dbt build
 
 ```
 ├── src/eco_nice/        config · split (vols) · features (paliers, piste) · fuel (OpenAP)
-├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne · 07 comparaisons
+├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne · 07 comparaisons · 08 remises de gaz
 ├── dbt/models/          staging (vues + tests) · marts (une ligne par arrivée)
 ├── tests/               trajectoires synthétiques avec réponses connues
 ├── docs/img/            logo et visuels du README

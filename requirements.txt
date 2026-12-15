@@ -7,3 +7,5 @@ google-cloud-bigquery>=3.20
 dbt-bigquery>=1.8
 pytest>=8
 python-calamine>=0.2   # fast reading of the large EUROCONTROL Excel files
+orjson>=3.9            # fast reading of the ADSB.lol traces (chapter 2.2)
+scipy>=1.11            # confidence intervals (chapter 2.2)
