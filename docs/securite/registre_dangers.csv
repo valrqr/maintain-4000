@@ -1,0 +1,12 @@
+id,etape,danger,consequence,barrieres,prob_init,grav_init,prob_res,grav_res,suivi
+H1,Collecte,La source ne capte qu'une partie des vols (trous de couverture des récepteurs),Taux faux ou aéroport invisible : la source OpenSky 2019 ne voyait que 57 atterrissages à Nice sur l'année,Changement de source ; SPI-1 couverture quotidienne comparée à EUROCONTROL ; SPI-2 profondeur de suivi en finale,4,B,2,C,SPI-1 et SPI-2
+H2,Collecte,Archive du jour incomplète (téléchargement interrompu),Journée partielle comptée comme complète,Contrôle du nombre de points et d'arrivées par jour ; SPI-1,3,C,2,D,SPI-1
+H3,Détection,Faux positifs : hélicoptères ; bombardiers d'eau ; vols de calibration ; avion posé puis reparti,Taux de remises de gaz surestimé,Filtres (vitesse ; distance ; continuité de la trace ; indicatif) ; revue visuelle de 100 % des cas,4,C,2,D,SPI-4
+H4,Détection,Faux négatifs : remise de gaz très basse ou trace interrompue,Taux sous-estimé,Seuils prudents ; taux présenté comme un minimum avec son intervalle ; SPI-2,3,C,3,D,SPI-2
+H5,Détection,Mauvaise attribution de piste,Écart entre pistes 04 et 22 faux : c'est une conclusion de sécurité,Règle de cap en finale ; vérification visuelle des 23 cas ; SPI-3,3,B,2,B,SPI-3
+H6,Modèle,Carburant mal estimé (type d'avion supposé ; vent ignoré),Coût en carburant faux,Fourchette publiée ; hypothèses écrites dans les limites,4,D,4,E,Revue des hypothèses à chaque chapitre
+H7,Lecture,Altitude-pression lue comme altitude réelle,Mauvaise lecture des paliers (2 880 ft au lieu de 3 000 ft),Note sur la figure ; limites du README,4,D,2,E,Relecture des figures
+H8,Publication,Deux sources aux définitions différentes comparées sans le dire,"Contradiction apparente (descentes continues : 14 % EUROCONTROL contre 27,8 % DGAC)",Définition écrite sous chaque figure ; note de méthode,3,C,2,D,Relecture des figures
+H9,Publication,Chiffre recopié ou arrondi à la main dans un texte,Chiffre publié faux,Chiffres tirés de la sortie du script ; relecture finale avant publication,4,C,2,D,Journal des événements
+H10,Usage,Lecture causale ou classement « aéroport dangereux »,Conclusion de sécurité infondée ; atteinte à la réputation d'un aéroport ou d'un équipage,Pistes de lecture séparées des résultats ; aucune cause attribuée ; vols désidentifiés,3,B,2,C,Relecture du vocabulaire
+H11,Usage,Données d'une autre période présentées comme actuelles,Conclusions périmées,Période indiquée dans chaque sous-titre de figure,3,C,2,D,Relecture des figures

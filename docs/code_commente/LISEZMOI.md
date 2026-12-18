@@ -25,6 +25,7 @@ Suis le trajet de la donnée, de l'antenne au dashboard :
 | 8 quater | `scripts/06_europe.py` | Chapitre 2 : Nice comparée aux aéroports européens (données EUROCONTROL) |
 | 8 quinquies | `scripts/07_benchmark.py` | Chapitre 2.1 : qui fait mieux que Nice, et comment |
 | 8 sexies | `scripts/08_go_arounds.py` | Chapitre 2.2 : les remises de gaz à Nice (données ADSB.lol) |
+| 8 septies | `scripts/09_qualite.py` | Chapitre 2.3 : qualité des données, matrice de risque, nœud papillon |
 | 9 | `dbt/models/staging/*.sql` | Nettoyage des tables brutes (vues) |
 | 10 | `dbt/models/marts/fct_arrivals_efficiency.sql` | Table finale pour l'analyse et Power BI |
 

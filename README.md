@@ -130,7 +130,7 @@ Le jeu de données ouvert de référence sur les remises de gaz (OpenSky, 2019, 
 
 - **Échantillon** : 30 jours de 2025, un tous les 12 jours, soit **6 151 arrivées**.
 - **Couverture** : 97 % des arrivées IFR comptées par EUROCONTROL les mêmes jours (75 % au plus bas, le 11 février).
-- **Détection** : après un premier passage bas en finale, l'avion remonte de plus de 800 ft avant de toucher la piste. Sur 27 cas détectés, 4 ont été écartés après examen de chaque trace (2 hélicoptères, 1 bombardier d'eau, 1 vol de calibration de l'ILS). Les **23 remises de gaz** retenues montrent toutes le même profil : montée, palier à 3 000 ft, tour de piste, nouvelle approche.
+- **Détection** : après un premier passage bas en finale, l'avion remonte de plus de 800 ft avant de toucher la piste. Sur 30 candidats, 7 ont été écartés après examen de chaque trace : 4 passages d'hélicoptères, 1 bombardier d'eau, 1 vol de calibration de l'ILS et 1 avion posé puis reparti (voir la [revue des cas](docs/securite/revue_remises_de_gaz.csv)). Les **23 remises de gaz** retenues montrent toutes le même profil : montée, palier à 3 000 ft, tour de piste, nouvelle approche.
 
 <p align="center"><img src="docs/img/fig10_remise_de_gaz.png" width="720" alt="Profil d'altitude d'une remise de gaz à Nice, avec le palier à 3000 ft"></p>
 
@@ -181,6 +181,47 @@ Ce tableau est une grille de lecture : les données ADS-B ne donnent pas la caus
 
 *Sources : [ADSB.lol, données historiques](https://www.adsb.lol/docs/open-data/historical/) (ODbL) ; [Figuet et al., « Analysing the Impact of Go-Around Occurrences at Large European Airports », OpenSky Symposium 2023](https://doi.org/10.59490/joas.2023.7219) ; [jeu de données de remises de gaz 2019 (Zenodo)](https://zenodo.org/records/7148117) ; [Flight Safety Foundation, Go-Around Decision-Making and Execution Project](https://flightsafety.org/?p=2347) ; [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/) pour le trafic.*
 
+## Chapitre 2.3 : MAINTAIN vu par un safety officer
+
+Un outil de données peut lui aussi conduire à une mauvaise décision de sécurité : il suffit qu'il publie un indicateur faux. Ce chapitre applique à MAINTAIN les outils d'un système de gestion de la sécurité (SMS) : identifier les dangers, évaluer les risques, surveiller des indicateurs, apprendre des événements.
+
+### Le danger principal : publier un indicateur faux
+
+<p align="center"><img src="docs/img/fig14_bowtie.png" width="760" alt="Nœud papillon du danger : un indicateur erroné est publié"></p>
+
+À gauche, ce qui peut produire un indicateur faux ; à droite, ce que ça peut causer ; entre les deux, les barrières en place. Les onze dangers identifiés sont détaillés dans le [registre des dangers](docs/securite/registre_dangers.csv).
+
+### Évaluer les risques
+
+<p align="center"><img src="docs/img/fig13_matrice_risque.png" width="760" alt="Matrice de risque avant et après barrières"></p>
+
+Chaque danger est placé selon sa probabilité et sa gravité, sur une matrice inspirée du manuel SMS de l'OACI (Doc 9859). La gravité mesure la conséquence d'une décision prise sur un résultat faux. Avant barrières, un danger était intolérable : **H1, une source qui ne voit pas tout**. Ce n'est pas une hypothèse : c'est ce qui est arrivé au chapitre 2.2, où la source de référence ne voyait que 57 atterrissages à Nice sur l'année 2019. Cinq dangers restent « tolérables » après barrières (H1, H4, H5, H6, H10) : ils sont surveillés, pas supprimés.
+
+### Surveiller : des indicateurs de qualité des données
+
+| Indicateur | Mesure | Seuil d'alerte | Résultat (30 jours de 2025) |
+|---|---|---|---|
+| SPI-1 Couverture | Arrivées captées / arrivées IFR EUROCONTROL | < 90 % un jour donné | 97,0 % ; plus bas : 75 % (11/02) |
+| SPI-2 Profondeur | Arrivées suivies jusqu'à 300 ft en finale | < 90 % un jour donné | 95,6 % ; plus bas : 12 % (11/02) |
+| SPI-3 Piste trouvée | Arrivées dont la piste reste inconnue | > 5 % un jour donné | 1,9 % ; plus haut : 63 % (11/02) |
+| SPI-4 Revue | Candidats écartés à la revue visuelle | suivi, sans seuil | 7 sur 30 (23 %) |
+
+<p align="center"><img src="docs/img/fig12_spi_qualite.png" width="720" alt="Indicateurs de qualité des données par jour"></p>
+
+**Quatre jours sur trente** passent sous un seuil. Le 6 janvier, toutes les arrivées sont captées, mais seulement 36 % jusqu'en courte finale : un trou de couverture à basse altitude, invisible si l'on ne compte que les vols. Le 11 février cumule les trois alertes.
+
+**Une alerte appelle une décision.** Sans ces quatre jours, le taux de remises de gaz du chapitre 2.2 passe de 3,7 à 3,4 pour 1 000 arrivées (intervalle 2,1 à 5,3) : la conclusion ne change pas, et les jours sont gardés. Si elle avait changé, ils auraient été remplacés.
+
+### Apprendre : le journal des événements
+
+Douze erreurs ont été trouvées dans le projet en un mois : un chiffre recopié, une formulation trop favorable, une source aveugle, des faux positifs… Chacune est notée dans le [journal des événements](docs/securite/journal_evenements.md) : comment elle a été vue, pourquoi elle est arrivée, la barrière ajoutée. L'esprit est celui de la **Just Culture** : chercher la faille du processus, pas un coupable. La dernière ligne concerne d'ailleurs le chapitre 2.2 : la revue des cas, refaite pour ce chapitre, compte 30 candidats dont 7 écartés, et non 27 dont 4 comme écrit d'abord. Le taux publié ne change pas.
+
+### Changer de capteur sans perdre la maîtrise
+
+Le passage à mon propre récepteur ADS-B suivra une [liste de contrôle](docs/securite/gestion_du_changement.md) : comparaison des sources sur les mêmes jours, indicateurs de qualité sur 7 jours, tests, recalcul des chapitres. Le même document fixe la procédure si une erreur est trouvée après publication (signaler, évaluer, corriger, informer, apprendre) et la règle de désidentification : aucun indicatif ni immatriculation n'est publié pour une remise de gaz.
+
+*Sources : OACI, [Safety Management Manual (Doc 9859)](https://www.icao.int/safety/SafetyManagement/Pages/default.aspx) ; [EUROCONTROL, trafic des aéroports](https://ansperformance.eu/) ; [ADSB.lol](https://www.adsb.lol/docs/open-data/historical/).*
+
 ---
 
 ## Architecture
@@ -199,7 +240,7 @@ API OpenSky ──► collecte (25 s) ──► découpage en vols ──► pal
 | Paliers | pandas (`src/eco_nice/features.py`) | un palier = début, fin, altitude, durée |
 | Carburant | OpenAP (`src/eco_nice/fuel.py`) | kg de carburant et de CO₂ estimés par palier |
 | Modélisation | dbt + BigQuery | `fct_arrivals_efficiency` : une ligne par arrivée |
-| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`, `07_benchmark.py`, `08_go_arounds.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
+| Restitution | matplotlib (`04_figures.py`, `05_dispersion.py`, `06_europe.py`, `07_benchmark.py`, `08_go_arounds.py`, `09_qualite.py`) | graphiques et carte de ce README ; tableau de bord Power BI prévu |
 
 ## Méthode
 
@@ -237,6 +278,7 @@ python scripts/05_dispersion.py                    # dispersion des arrivées à
 python scripts/06_europe.py                        # chapitre 2 : fichiers EUROCONTROL à placer dans data/eurocontrol/
 python scripts/07_benchmark.py                     # chapitre 2.1 : qui fait mieux que Nice, et comment
 python scripts/08_go_arounds.py                    # chapitre 2.2 : remises de gaz (télécharge ~3,5 Go par jour, en flux)
+python scripts/09_qualite.py                       # chapitre 2.3 : indicateurs de qualité, matrice de risque, bow-tie
 
 cd dbt && cat profiles.example.yml >> ~/.dbt/profiles.yml   # ajoute le profil sans écraser les autres, puis renseigner le projet GCP
 dbt build
@@ -246,10 +288,11 @@ dbt build
 
 ```
 ├── src/eco_nice/        config · split (vols) · features (paliers, piste) · fuel (OpenAP)
-├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne · 07 comparaisons · 08 remises de gaz
+├── scripts/             collecte · 00 découpage · 02 tables d'analyse · 03 chargement BigQuery · 04 graphiques · 05 dispersion · 06 comparaison européenne · 07 comparaisons · 08 remises de gaz · 09 qualité des données
 ├── dbt/models/          staging (vues + tests) · marts (une ligne par arrivée)
 ├── tests/               trajectoires synthétiques avec réponses connues
 ├── docs/img/            logo et visuels du README
+├── docs/securite/       registre des dangers · revue des remises de gaz · journal des événements · gestion du changement
 ├── docs/code_commente/  copie de chaque script, commentée ligne par ligne en français
 └── data/                données collectées et produites (ignorées par git)
 ```

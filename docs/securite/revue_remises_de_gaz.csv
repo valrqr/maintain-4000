@@ -1,0 +1,31 @@
+cas,date,piste,altitude_point_bas_ft,distance_aeroport_nm,verdict,motif
+C01,2025-01-06,22,525,1.7,retenu,remise de gaz confirmée sur la trace
+C02,2025-01-17,04,350,2.8,retenu,remise de gaz confirmée sur la trace
+C03,2025-02-23,,-200,0.5,écarté,avion posé puis reparti (trou de 15 min dans la trace)
+C04,2025-03-07,04,75,1.6,retenu,remise de gaz confirmée sur la trace
+C05,2025-03-31,04,575,1.3,retenu,remise de gaz confirmée sur la trace
+C06,2025-03-31,04,25,0.5,retenu,remise de gaz confirmée sur la trace
+C07,2025-03-31,04,250,1.1,retenu,remise de gaz confirmée sur la trace
+C08,2025-05-27,04,-75,0.6,retenu,remise de gaz confirmée sur la trace
+C09,2025-05-27,04,500,1.9,retenu,remise de gaz confirmée sur la trace
+C10,2025-06-23,22,200,1.4,retenu,remise de gaz confirmée sur la trace
+C11,2025-06-23,,250,5.1,écarté,"hélicoptère (passage bas, vitesse d'hélicoptère)"
+C12,2025-06-23,,0,9.8,écarté,"hélicoptère (passage bas, vitesse d'hélicoptère)"
+C13,2025-06-23,22,750,2.4,retenu,remise de gaz confirmée sur la trace
+C14,2025-07-05,04,925,4.1,retenu,remise de gaz confirmée sur la trace
+C15,2025-07-29,22,225,0.8,retenu,remise de gaz confirmée sur la trace
+C16,2025-07-29,04,200,1.1,retenu,remise de gaz confirmée sur la trace
+C17,2025-07-29,,300,3.5,écarté,"hélicoptère (passage bas, vitesse d'hélicoptère)"
+C18,2025-08-10,,200,4.8,écarté,bombardier d'eau (vol à basse vitesse au-dessus de la mer)
+C19,2025-08-10,,-125,9.7,écarté,"hélicoptère (passage bas, vitesse d'hélicoptère)"
+C20,2025-09-15,22,875,4.0,retenu,remise de gaz confirmée sur la trace
+C21,2025-09-15,22,450,2.0,retenu,remise de gaz confirmée sur la trace
+C22,2025-09-15,22,325,1.4,retenu,remise de gaz confirmée sur la trace
+C23,2025-09-15,22,500,3.0,retenu,remise de gaz confirmée sur la trace
+C24,2025-09-27,22,250,1.8,retenu,remise de gaz confirmée sur la trace
+C25,2025-10-21,04,325,0.9,retenu,remise de gaz confirmée sur la trace
+C26,2025-11-02,22,725,2.5,retenu,remise de gaz confirmée sur la trace
+C27,2025-11-14,,750,11.7,écarté,vol de calibration de l'ILS (passages bas répétés)
+C28,2025-11-14,04,825,3.6,retenu,remise de gaz confirmée sur la trace
+C29,2025-11-26,04,575,2.1,retenu,remise de gaz confirmée sur la trace
+C30,2025-12-08,04,375,2.8,retenu,remise de gaz confirmée sur la trace
