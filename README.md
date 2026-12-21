@@ -227,6 +227,8 @@ Le passage à mon propre récepteur ADS-B suivra une [liste de contrôle](docs/s
 ## Architecture
 
 ```
+<p align="center"><img src="docs/img/maintain-architecture.png" width="900" alt="Architecture de MAINTAIN : trois chaînes de traitement (paliers, comparaisons européennes, remises de gaz), une branche BigQuery et dbt, et une bande qualité et sécurité"></p>
+
 API OpenSky ──► collecte (25 s) ──► découpage en vols ──► paliers + carburant ──► BigQuery ──► dbt ──► (Power BI, à venir)
                opensky_live_         00_split_flights     02_build_tables  │     03_load_     staging
                collector                                                 │     bigquery     → marts
