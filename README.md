@@ -44,7 +44,7 @@ Données : **385 arrivées** à Nice collectées du 14 au 17 novembre 2026 (prè
 
 ## Chapitre 2 : Nice face à l'Europe
 
-EUROCONTROL publie gratuitement, pour plus de 250 aéroports européens, ses propres indicateurs de paliers en descente, calculés sur les trajectoires radar avec **le même seuil que MAINTAIN : 300 ft/min**. Ces données officielles permettent de situer Nice et de valider la méthode ADS-B.
+EUROCONTROL publie gratuitement, pour plus de 250 aéroports européens, ses propres indicateurs de paliers en descente, calculés sur les trajectoires radar avec le même seuil que MAINTAIN : 300 ft/min. Ces données officielles permettent de situer Nice et de valider la méthode ADS-B.
 
 | Constat (2025, 84 aéroports d'au moins 30 000 arrivées) | Nice |
 |---|---|
@@ -74,7 +74,7 @@ Avec des données publiques et gratuites, MAINTAIN mesure 135 s de palier sous 7
 
 ## Chapitre 2.1 : qui fait mieux que Nice, et comment ?
 
-Les chapitres précédents montrent **où** et **quand** les avions font des paliers à Nice. Celui-ci cherche, chez les autres, **ce qui permet d'en faire moins**.
+Les chapitres précédents montrent où et quand les avions font des paliers à Nice. Celui-ci cherche, chez les autres, ce qui permet d'en faire moins.
 
 ### En France : Nice est le seul aéroport de province à reculer
 
@@ -86,7 +86,7 @@ Les procédures existent donc à Nice : l'enjeu est leur taux d'utilisation. Le 
 
 ### Ce qui marche : des routes fixes jusqu'à l'ILS (Orly)
 
-À Orly, la DSNA a lancé le projet « PBN to ILS » : des routes satellitaires fixes qui conduisent jusqu'à l'atterrissage aux instruments, pour que le pilote connaisse à l'avance la distance restante et puisse planifier sa descente. L'objectif annoncé est de porter le taux de descente continue de 51 % à 100 % en configuration face à l'ouest, à partir du printemps 2025. Dans les données d'EUROCONTROL, le palier sous 7 000 ft par arrivée y passe de 109 s (2019) à 76 s (2025), à trafic comparable, et la part DGAC de descentes continues de 30,1 % à 40,4 %. Prudence : la baisse a commencé avant ce projet (76 s dès 2024), les données ne permettent donc pas de l'attribuer à une mesure précise.
+À Orly, la DSNA a lancé le projet « PBN to ILS » : des routes satellitaires fixes qui conduisent jusqu'à l'atterrissage aux instruments, pour que le pilote connaisse à l'avance la distance restante et puisse planifier sa descente. L'objectif annoncé est de porter le taux de descente continue de 51 % à 100 % en configuration face à l'ouest, à partir du printemps 2025. Dans les données d'EUROCONTROL, le palier sous 7 000 ft par arrivée y passe de 109 s (2019) à 76 s (2025), à trafic comparable, et la part DGAC de descentes continues de 30,1 % à 40,4 %. La baisse a toutefois commencé avant ce projet (76 s dès 2024) : les données ne permettent pas de l'attribuer à une mesure précise.
 
 C'est exactement la zone du palier de 4 000 ft que MAINTAIN mesure à Nice. Mais la recette n'est pas directement transposable : à Nice, l'ILS ne dessert que la piste 04, alors que les atterrissages en piste 22, dont l'usage est dicté par le vent, sont nettement plus fréquents qu'il y a une dizaine d'années, et son axe survole le Cap d'Antibes, où les riverains se plaignent régulièrement du bruit *(retour d'expérience de l'auteur, ancien coordinateur des opérations à l'aéroport)*.
 
@@ -102,15 +102,15 @@ Le Point Merge a été conçu par EUROCONTROL pour faciliter des arrivées plus 
 | Dont sous 7 000 ft | 41 s | 65 s | 26 → 26 s | 21 → 19 s |
 | Arrivées en descente continue | 51 % | **28 %** | 45 → 46 % | 61 → 62 % |
 
-Ces données montrent une rupture, pas sa cause : la conception des branches de séquencement (les *sequencing legs*, sur lesquelles les avions attendent avant le point de convergence), les contraintes de l'espace aérien portugais ou d'autres changements de 2024 peuvent jouer. Une hypothèse simple (« les branches de séquencement créent des paliers quand la file d'attente est longue ») a été testée sur 75 aéroports et **n'est pas confirmée** : le temps additionnel en approche n'explique pas la part de descentes continues (corrélation de rang de −0,14).
+Ces données montrent une rupture, pas sa cause : la conception des branches de séquencement (les *sequencing legs*, sur lesquelles les avions attendent avant le point de convergence), les contraintes de l'espace aérien portugais ou d'autres changements de 2024 peuvent jouer. Une hypothèse simple (« les branches de séquencement créent des paliers quand la file d'attente est longue ») a été testée sur 75 aéroports et n'est pas confirmée : le temps additionnel en approche n'explique pas la part de descentes continues (corrélation de rang de −0,14).
 
 ### Une amélioration à vérifier : Luton
 
-Après la refonte de ses routes d'arrivée en 2022, Luton a vu son palier sous 7 000 ft passer de 131 s à 71 s par arrivée entre 2019 et 2025, mais son palier total est resté stable (290 → 299 s). Une partie des paliers est donc montée plus haut. Un indicateur ne suffit pas : il faut regarder toute la descente.
+Après la refonte de ses routes d'arrivée en 2022, Luton a vu son palier sous 7 000 ft passer de 131 s à 71 s par arrivée entre 2019 et 2025, mais son palier total est resté stable (290 → 299 s). Une partie des paliers est donc montée plus haut, ce que l'indicateur sous 7 000 ft ne montre pas à lui seul.
 
 ### Ce que ça suggère pour Nice
 
-1. **Les procédures existent, leur usage recule** : le premier levier n'est pas technique mais opérationnel, et se discute avec le contrôle et les compagnies.
+1. **Les procédures existent, leur usage recule** : le premier levier est opérationnel et se discute avec le contrôle et les compagnies.
 2. **Des routes fixes jusqu'à la finale**, comme à Orly, visent précisément le palier de 4 000 ft. À Nice, elles devraient s'appuyer sur des approches satellitaires plutôt que sur l'ILS : des segments courbes (RNP avec virages RF) pourraient contourner le Cap d'Antibes en configuration 04 et guider la finale en configuration 22, aujourd'hui terminée à vue. C'est une piste à étudier, pas une solution validée.
 3. **Un Point Merge n'est pas une garantie** : sa conception compte autant que l'outil.
 
@@ -144,7 +144,7 @@ Le jeu de données ouvert de référence sur les remises de gaz (OpenSky, 2019, 
 | Piste 04 | 2,6 | 1,4 à 4,4 | 13 / 5 072 |
 | Piste 22 | **10,4** | 5,0 à 19,1 | 10 / 964 |
 
-Le taux global se situe dans la fourchette observée sur 20 grands aéroports européens (1,5 à 6 pour 1 000). Mais les remises de gaz sont **quatre fois plus fréquentes en piste 22**, et l'écart dépasse la marge d'incertitude. Prudence : quatre des dix remises de gaz en 22 ont eu lieu le même jour (15 septembre) ; sans ce jour, le taux en 22 reste de 7,0 pour 1 000.
+Le taux global se situe dans la fourchette observée sur 20 grands aéroports européens (1,5 à 6 pour 1 000). Mais les remises de gaz sont quatre fois plus fréquentes en piste 22, et l'écart dépasse la marge d'incertitude. Quatre des dix remises de gaz en 22 ont toutefois eu lieu le même jour (15 septembre) ; sans ce jour, le taux en 22 reste de 7,0 pour 1 000.
 
 Les données ne disent pas pourquoi. Deux différences connues entre les pistes sont des pistes de lecture, pas des causes démontrées : l'approche de précision (ILS) ne dessert que la piste 04, et la finale en piste 22 se termine à vue, après un virage le long de la côte ; l'usage de la 22 est par ailleurs dicté par le vent *(retour d'expérience de l'auteur)*.
 
@@ -195,7 +195,7 @@ Un outil de données peut lui aussi conduire à une mauvaise décision de sécur
 
 <p align="center"><img src="docs/img/fig13_matrice_risque.png" width="760" alt="Matrice de risque avant et après barrières"></p>
 
-Chaque danger est placé selon sa probabilité et sa gravité, sur une matrice inspirée du manuel SMS de l'OACI (Doc 9859). La gravité mesure la conséquence d'une décision prise sur un résultat faux. Avant barrières, un danger était intolérable : **H1, une source qui ne voit pas tout**. Ce n'est pas une hypothèse : c'est ce qui est arrivé au chapitre 2.2, où la source de référence ne voyait que 57 atterrissages à Nice sur l'année 2019. Cinq dangers restent « tolérables » après barrières (H1, H4, H5, H6, H10) : ils sont surveillés, pas supprimés.
+Chaque danger est placé selon sa probabilité et sa gravité, sur une matrice inspirée du manuel SMS de l'OACI (Doc 9859). La gravité mesure la conséquence d'une décision prise sur un résultat faux. Avant barrières, un danger était intolérable : **H1, une source qui ne voit pas tout**. C'est ce qui est arrivé au chapitre 2.2 : la source de référence ne voyait que 57 atterrissages à Nice sur l'année 2019. Cinq dangers restent « tolérables » après barrières (H1, H4, H5, H6, H10) : ils sont surveillés, pas supprimés.
 
 ### Surveiller : des indicateurs de qualité des données
 
@@ -208,13 +208,13 @@ Chaque danger est placé selon sa probabilité et sa gravité, sur une matrice i
 
 <p align="center"><img src="docs/img/fig12_spi_qualite.png" width="720" alt="Indicateurs de qualité des données par jour"></p>
 
-**Quatre jours sur trente** passent sous un seuil. Le 6 janvier, toutes les arrivées sont captées, mais seulement 36 % jusqu'en courte finale : un trou de couverture à basse altitude, invisible si l'on ne compte que les vols. Le 11 février cumule les trois alertes.
+Quatre jours sur trente passent sous un seuil. Le 6 janvier, toutes les arrivées sont captées, mais seulement 36 % jusqu'en courte finale : un trou de couverture à basse altitude, invisible si l'on ne compte que les vols. Le 11 février cumule les trois alertes.
 
-**Une alerte appelle une décision.** Sans ces quatre jours, le taux de remises de gaz du chapitre 2.2 passe de 3,7 à 3,4 pour 1 000 arrivées (intervalle 2,1 à 5,3) : la conclusion ne change pas, et les jours sont gardés. Si elle avait changé, ils auraient été remplacés.
+Chaque alerte appelle une décision. Sans ces quatre jours, le taux de remises de gaz du chapitre 2.2 passe de 3,7 à 3,4 pour 1 000 arrivées (intervalle 2,1 à 5,3) : la conclusion ne change pas, donc les jours sont gardés. Si elle avait changé, ils auraient été remplacés.
 
 ### Apprendre : le journal des événements
 
-Douze erreurs ont été trouvées dans le projet en un mois : un chiffre recopié, une formulation trop favorable, une source aveugle, des faux positifs… Chacune est notée dans le [journal des événements](docs/securite/journal_evenements.md) : comment elle a été vue, pourquoi elle est arrivée, la barrière ajoutée. L'esprit est celui de la **Just Culture** : chercher la faille du processus, pas un coupable. La dernière ligne concerne d'ailleurs le chapitre 2.2 : la revue des cas, refaite pour ce chapitre, compte 30 candidats dont 7 écartés, et non 27 dont 4 comme écrit d'abord. Le taux publié ne change pas.
+Douze erreurs ont été trouvées dans le projet en un mois : un chiffre recopié, une formulation trop favorable, une source aveugle, des faux positifs… Chacune est notée dans le [journal des événements](docs/securite/journal_evenements.md) : comment elle a été vue, pourquoi elle est arrivée, la barrière ajoutée. L'esprit est celui de la Just Culture : chercher la faille du processus, pas un coupable. La dernière ligne concerne d'ailleurs le chapitre 2.2 : la revue des cas, refaite pour ce chapitre, compte 30 candidats dont 7 écartés, et non 27 dont 4 comme écrit d'abord. Le taux publié ne change pas.
 
 ### Changer de capteur sans perdre la maîtrise
 
@@ -252,7 +252,7 @@ API OpenSky ──► collecte (25 s) ──► découpage en vols ──► pal
 
 Tous les paramètres sont dans [`src/eco_nice/config.py`](src/eco_nice/config.py).
 
-## Limites (assumées)
+## Limites
 
 - **Estimations, pas des mesures.** Sans les données de l'enregistreur de vol, la consommation vient d'un modèle de performance (OpenAP). La masse est supposée (90 % de la masse maximale à l'atterrissage), et la vitesse sol sert d'approximation de la vitesse air (le vent est ignoré).
 - **Types d'avions.** Le type est inconnu pour une partie des vols, et quelques types non modélisés par OpenAP sont approchés par un modèle proche (colonne `fuel_type_proxy`). Les totaux de carburant sont donc des minimums.
@@ -300,7 +300,7 @@ dbt build
 ## Suite du projet
 
 - **Données à la seconde** : un récepteur ADS-B personnel (Raspberry Pi) près de Nice, et l'accès à la base historique OpenSky, pour mesurer aussi les paliers courts.
-- **Saison IATA été** : les données EUROCONTROL montrent déjà que le temps en palier augmente l'été ; refaire la collecte ADS-B en juillet-août dirait **où** ces paliers supplémentaires se produisent.
+- **Saison IATA été** : les données EUROCONTROL montrent déjà que le temps en palier augmente l'été ; refaire la collecte ADS-B en juillet-août dirait où ces paliers supplémentaires se produisent.
 - **Roulage au sol** : temps de roulage et potentiel du roulage sur un moteur. Les positions au sol sont captées pour 95 à 100 % des vols, mais les roulages au départ semblent tronqués (médiane de 3,3 min), probablement faute de couverture près des terminaux.
 - **Paliers de procédure ou non** : distinguer les paliers imposés par la procédure d'approche des autres, en croisant avec les cartes d'approche du SIA.
 - **Modélisation** : prédire le temps passé en palier (heure, type d'avion, trafic) avec un modèle expliqué (XGBoost + SHAP).
