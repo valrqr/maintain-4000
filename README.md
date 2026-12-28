@@ -181,7 +181,7 @@ Ce tableau est une grille de lecture : les données ADS-B ne donnent pas la caus
 
 *Sources : [ADSB.lol, données historiques](https://www.adsb.lol/docs/open-data/historical/) (ODbL) ; [Figuet et al., « Analysing the Impact of Go-Around Occurrences at Large European Airports », OpenSky Symposium 2023](https://doi.org/10.59490/joas.2023.7219) ; [jeu de données de remises de gaz 2019 (Zenodo)](https://zenodo.org/records/7148117) ; [Flight Safety Foundation, Go-Around Decision-Making and Execution Project](https://flightsafety.org/?p=2347) ; [EUROCONTROL, Performance Review Unit](https://ansperformance.eu/) pour le trafic.*
 
-## Chapitre 2.3 : MAINTAIN vu par un safety officer
+## Chapitre 2.3 : un système de gestion de la sécurité appliqué à l'outil
 
 Un outil de données peut lui aussi conduire à une mauvaise décision de sécurité : il suffit qu'il publie un indicateur faux. Ce chapitre applique à MAINTAIN les outils d'un système de gestion de la sécurité (SMS) : identifier les dangers, évaluer les risques, surveiller des indicateurs, apprendre des événements.
 
@@ -214,7 +214,7 @@ Chaque alerte appelle une décision. Sans ces quatre jours, le taux de remises d
 
 ### Apprendre : le journal des événements
 
-Douze erreurs ont été trouvées dans le projet en un mois : un chiffre recopié, une formulation trop favorable, une source aveugle, des faux positifs… Chacune est notée dans le [journal des événements](docs/securite/journal_evenements.md) : comment elle a été vue, pourquoi elle est arrivée, la barrière ajoutée. L'esprit est celui de la Just Culture : chercher la faille du processus, pas un coupable. La dernière ligne concerne d'ailleurs le chapitre 2.2 : la revue des cas, refaite pour ce chapitre, compte 30 candidats dont 7 écartés, et non 27 dont 4 comme écrit d'abord. Le taux publié ne change pas.
+Douze erreurs ont été trouvées dans le projet en un mois : un chiffre recopié, une formulation trop favorable, une source aveugle, des faux positifs… Chacune est notée dans le [journal des événements](docs/securite/journal_evenements.md) : comment elle a été vue, pourquoi elle est arrivée, la barrière ajoutée. L'esprit est celui de la culture juste (Just Culture) : chercher la faille du processus, pas un coupable. La dernière ligne concerne d'ailleurs le chapitre 2.2 : la revue des cas, refaite pour ce chapitre, compte 30 candidats dont 7 écartés, et non 27 dont 4 comme écrit d'abord. Le taux publié ne change pas.
 
 ### Changer de capteur sans perdre la maîtrise
 

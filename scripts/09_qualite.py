@@ -1,4 +1,4 @@
-"""Chapter 2.3: MAINTAIN seen by a safety officer, the safety of a data product.
+"""Chapter 2.3: a safety management system applied to the tool, the safety of a data product.
 
 Applies safety-management tools to MAINTAIN itself:
     - data-quality safety performance indicators (SPI) with alert levels, per sampled day

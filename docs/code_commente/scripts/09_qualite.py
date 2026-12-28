@@ -1,5 +1,5 @@
 # =============================================================================
-# 09_qualite.py : CHAPITRE 2.3, MAINTAIN VU PAR UN SAFETY OFFICER
+# 09_qualite.py : CHAPITRE 2.3, UN SYSTÈME DE GESTION DE LA SÉCURITÉ APPLIQUÉ À L'OUTIL
 # -----------------------------------------------------------------------------
 # On applique à l'outil lui-même les outils d'un système de gestion de la
 # sécurité (SMS) : indicateurs de qualité des données avec seuils d'alerte,
@@ -9,7 +9,7 @@
 # ⚠️ Copie annotée pour la lecture : exécute la version du dossier scripts/.
 # =============================================================================
 # Docstring : rôle du script, entrées, sorties, commande.
-"""Chapter 2.3: MAINTAIN seen by a safety officer, the safety of a data product.
+"""Chapter 2.3: a safety management system applied to the tool, the safety of a data product.
 
 Applies safety-management tools to MAINTAIN itself:
     - data-quality safety performance indicators (SPI) with alert levels, per sampled day
