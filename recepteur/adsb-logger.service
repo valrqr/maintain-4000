@@ -1,0 +1,15 @@
+# Copied to /etc/systemd/system/ by installer_logger.sh (USER and REPO filled in).
+[Unit]
+Description=MAINTAIN - enregistrement des positions ADS-B autour de Nice
+After=readsb.service
+Wants=readsb.service
+
+[Service]
+User=USER
+WorkingDirectory=REPO
+ExecStart=/usr/bin/python3 REPO/scripts/adsb_logger.py --out REPO/data/receiver
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

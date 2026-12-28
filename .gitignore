@@ -24,3 +24,6 @@ data/eurocontrol/
 # ADSB.lol extracts (chapter 2.2, rebuilt by scripts/08_go_arounds.py) and Zenodo files
 data/adsblol/
 data/zenodo/
+
+# Own ADS-B receiver (recepteur/), raw positions
+data/receiver/
