@@ -1,9 +1,9 @@
 # Récepteur ADS-B personnel
 
-Ce dossier installe le récepteur de MAINTAIN sur un Raspberry Pi 5 et enregistre les positions des avions autour de Nice, dans le même format que les données OpenSky des chapitres précédents : `00_split_flights.py` et la suite du pipeline les lisent sans changement.
+Ce dossier installe le récepteur de MAINTAIN sur un Raspberry Pi (4B ou 5) et enregistre les positions des avions autour de Nice, dans le même format que les données OpenSky des chapitres précédents : `00_split_flights.py` et la suite du pipeline les lisent sans changement.
 
 ```
-antenne 1090 MHz → clé RTL-SDR → readsb (décodage) → aircraft.json
+antenne 1090 MHz → clé RTL-SDR → readsb ou dump1090 (décodage) → aircraft.json
                                                    → adsb_logger.py → data/receiver/AAAA-MM-JJ/AAAA-MM-JJ_HH.csv.gz
                                                    → rapatrier.sh (Mac) → 00_split_flights.py
 ```
@@ -20,13 +20,13 @@ Par rapport à l'API OpenSky (une position toutes les 25 s), le récepteur donne
 
 ## 1. Préparer la carte du Pi
 
-Avec [Raspberry Pi Imager](https://www.raspberrypi.com/software/) : **Raspberry Pi 5**, **Raspberry Pi OS Lite (64-bit)**, puis dans les réglages :
+Avec [Raspberry Pi Imager](https://www.raspberrypi.com/software/) : ton modèle de Pi, **Raspberry Pi OS Lite (64-bit)**, puis dans les réglages :
 - nom d'hôte : `maintain` (le Pi sera joignable à `maintain.local`) ;
 - ton nom d'utilisateur et un mot de passe ;
 - le Wi-Fi (ou un câble Ethernet, plus fiable pour un appareil qui tourne en continu) ;
 - SSH activé, avec ta clé publique de préférence.
 
-Branche la clé RTL-SDR et l'antenne, puis l'alimentation officielle 27 W : un Pi 5 sous-alimenté coupe les ports USB, donc la clé.
+Branche la clé RTL-SDR et l'antenne, puis l'alimentation officielle (15 W pour un Pi 4, 27 W pour un Pi 5) : un Pi sous-alimenté coupe les ports USB, donc la clé.
 
 ## 2. Première connexion
 
@@ -38,6 +38,8 @@ sudo apt install -y git
 ```
 
 ## 3. Installer readsb (le décodeur)
+
+**Déjà dump1090 (dump1090-fa ou dump1090-mutability) ?** Passe directement à l'étape 4 : l'enregistreur lit aussi son `aircraft.json`.
 
 ```bash
 sudo bash -c "$(wget -O - https://github.com/wiedehopf/adsb-scripts/raw/master/readsb-install.sh)"
@@ -73,7 +75,7 @@ journalctl -u adsb-logger -n 20            # journal de l'enregistreur (une lign
 ## 6. Récupérer les données sur le Mac
 
 ```bash
-cd ~/data-portfolio/"Data - Portfolio perso"/eco-flying-nice
+cd ~/data-portfolio/"Data - Portfolio perso"/maintain-4000
 bash recepteur/rapatrier.sh                # seuls les nouveaux fichiers sont copiés
 .venv/bin/python scripts/00_split_flights.py --src data/receiver
 ```

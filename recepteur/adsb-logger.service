@@ -1,8 +1,7 @@
 # Copied to /etc/systemd/system/ by installer_logger.sh (USER and REPO filled in).
 [Unit]
 Description=MAINTAIN - enregistrement des positions ADS-B autour de Nice
-After=readsb.service
-Wants=readsb.service
+After=network-online.target readsb.service dump1090-fa.service
 
 [Service]
 User=USER

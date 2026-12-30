@@ -1,7 +1,7 @@
-"""Own ADS-B receiver: readsb's aircraft.json -> hourly CSV.gz around Nice.
+"""Own ADS-B receiver: readsb / dump1090 aircraft.json -> hourly CSV.gz around Nice.
 
-Runs on the Raspberry Pi next to readsb. Every second it reads the aircraft.json
-file readsb keeps up to date, keeps fresh positions inside the box around Nice
+Runs on the Raspberry Pi next to the decoder (readsb, dump1090-fa or dump1090-mutability:
+they all keep the same aircraft.json up to date). Every second it reads that file, keeps fresh positions inside the box around Nice
 and writes them with the SAME columns as opensky_live_collector.py (feet, knots,
 ft/min), so 00_split_flights.py and the rest of the pipeline do not change.
 
@@ -20,7 +20,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-AIRCRAFT_JSON = "/run/readsb/aircraft.json"
+# Where each decoder writes aircraft.json; the first one found is used.
+AIRCRAFT_JSONS = ["/run/readsb/aircraft.json", "/run/dump1090-fa/aircraft.json",
+                  "/run/dump1090-mutability/aircraft.json", "/run/dump1090/aircraft.json"]
 # Same box as the OpenSky collector, so both sources cover the same area.
 BBOX = {"lamin": 43.0, "lamax": 44.2, "lomin": 6.4, "lomax": 8.0}
 POLL_S = 1.0          # readsb refreshes aircraft.json every second
@@ -97,20 +99,28 @@ def read_json(path: str) -> dict | None:
         return None
 
 
+def find_json() -> str:
+    for path in AIRCRAFT_JSONS:
+        if Path(path).exists():
+            return path
+    return AIRCRAFT_JSONS[0]
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="data/receiver")
-    p.add_argument("--json", default=AIRCRAFT_JSON, help="readsb aircraft.json")
+    p.add_argument("--json", default=None, help="aircraft.json (default: first one found)")
     p.add_argument("--once", action="store_true", help="one read, print, exit (test)")
     a = p.parse_args()
 
+    a.json = a.json or find_json()
     out, last_seen, buffer = Path(a.out), {}, []
     last_flush = last_log = time.time()
 
     if a.once:
         payload = read_json(a.json)
         if payload is None:
-            raise SystemExit(f"Cannot read {a.json}: is readsb running?")
+            raise SystemExit(f"Cannot read {a.json}: is readsb / dump1090 running?")
         rows = parse_aircraft(payload, last_seen)
         n = len(payload.get("aircraft", []))
         print(f"{n} aircraft heard, {len(rows)} fresh positions in the Nice box")

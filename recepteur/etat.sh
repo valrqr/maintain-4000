@@ -2,14 +2,14 @@
 # Sur le Pi : bash recepteur/etat.sh  -> le récepteur et l'enregistrement vont-ils bien ?
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 echo "== Services"
-for s in readsb adsb-logger; do printf "  %-12s %s\n" "$s" "$(systemctl is-active $s)"; done
-echo "== Réception (readsb)"
+for s in readsb dump1090-fa adsb-logger; do printf "  %-12s %s\n" "$s" "$(systemctl is-active $s)"; done
+echo "== Réception"
 python3 - <<'PY'
-import json, time
-try:
-    d = json.load(open("/run/readsb/aircraft.json"))
-except OSError:
-    raise SystemExit("  aircraft.json introuvable : readsb est-il démarré ?")
+import glob, json
+paths = glob.glob("/run/readsb/aircraft.json") + glob.glob("/run/dump1090*/aircraft.json")
+if not paths:
+    raise SystemExit("  aircraft.json introuvable : readsb ou dump1090 est-il démarré ?")
+d = json.load(open(paths[0]))
 ac = d.get("aircraft", [])
 pos = [a for a in ac if a.get("seen_pos", 99) < 60]
 far = max((a.get("r_dst", 0) for a in pos), default=0)

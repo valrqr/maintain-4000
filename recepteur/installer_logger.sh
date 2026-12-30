@@ -5,7 +5,8 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 USER_NAME="$(id -un)"
 
-[ -f /run/readsb/aircraft.json ] || { echo "readsb ne tourne pas : voir recepteur/README.md, étape 3."; exit 1; }
+ls /run/readsb/aircraft.json /run/dump1090*/aircraft.json >/dev/null 2>&1 \
+  || { echo "Ni readsb ni dump1090 ne tournent : voir recepteur/README.md, étape 3."; exit 1; }
 python3 "$REPO/scripts/adsb_logger.py" --once
 
 mkdir -p "$REPO/data/receiver"

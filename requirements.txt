@@ -9,3 +9,5 @@ pytest>=8
 python-calamine>=0.2   # fast reading of the large EUROCONTROL Excel files
 orjson>=3.9            # fast reading of the ADSB.lol traces (chapter 2.2)
 scipy>=1.11            # confidence intervals (chapter 2.2)
+shapely>=2.0            # runway zones (notebooks/10_sequence_piste.ipynb)
+pyproj>=3.6             # Lambert-93 projection (same notebook)

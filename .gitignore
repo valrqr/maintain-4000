@@ -27,3 +27,6 @@ data/zenodo/
 
 # Own ADS-B receiver (recepteur/), raw positions
 data/receiver/
+
+# OpenStreetMap cache (runways and taxiways, rebuilt by notebooks/10_sequence_piste.ipynb)
+data/osm/
